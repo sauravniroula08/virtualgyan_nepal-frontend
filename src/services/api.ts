@@ -20,7 +20,11 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error: unknown) => {
-    if (axios.isAxiosError(error) && error.response?.status === 401) {
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401 &&
+      !error.config?.url?.endsWith('/auth/me')
+    ) {
       window.dispatchEvent(new Event('virtualgyan:unauthorized'))
     }
     return Promise.reject(error)

@@ -14,6 +14,8 @@ export default function TeachersPage() {
       { name: 'department', label: 'Department' },
       { name: 'qualification', label: 'Qualification' },
       { name: 'hire_date', label: 'Hire date', type: 'date' },
+      { name: 'academic_year', label: 'Assigned academic year (A.D.)', placeholder: '2026-2027 AD', required: true },
+      { name: 'assigned_classroom', label: 'Assigned classroom / section', placeholder: 'Grade 10 - Section A', required: true },
     ]}
     columns={[
       { name: 'full_name', label: 'Teacher' },
@@ -21,6 +23,8 @@ export default function TeachersPage() {
       { name: 'employee_code', label: 'Employee code' },
       { name: 'department', label: 'Department' },
       { name: 'qualification', label: 'Qualification' },
+      { name: 'assigned_classroom', label: 'Assigned classroom' },
+      { name: 'academic_year', label: 'Academic year (A.D.)' },
     ]}
   />
 }

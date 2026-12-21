@@ -14,11 +14,15 @@ import StudentListPage from './pages/admin/StudentListPage'
 import SubjectsPage from './pages/admin/SubjectsPage'
 import TeachersPage from './pages/admin/TeachersPage'
 import StudentLoginPage from './pages/student/StudentLoginPage'
+import StudentDashboardPage from './pages/student/StudentDashboardPage'
 
 export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<StudentLoginPage />} />
+      <Route element={<ProtectedRoute requiredRole="student" loginPath="/login" />}>
+        <Route path="/student/dashboard" element={<StudentDashboardPage />} />
+      </Route>
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route element={<ProtectedRoute />}>
         <Route path="/admin" element={<AdminLayout />}>

@@ -11,6 +11,8 @@ export default function AddStudentPage() {
   const [saving, setSaving] = useState(false)
   const [classes, setClasses] = useState<AdminRecord[]>([])
   const [academicYears, setAcademicYears] = useState<AdminRecord[]>([])
+  const [selectedYear, setSelectedYear] = useState('')
+  const [selectedClass, setSelectedClass] = useState('')
 
   useEffect(() => {
     Promise.all([listAdminResource('classes'), listAdminResource('academic-years')])
@@ -58,15 +60,15 @@ export default function AddStudentPage() {
           <Field label="Date of birth" name="dob" type="date" required />
           <label className="form-field"><span>Gender</span><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></label>
           <Field label="Institutional email" name="email" type="email" placeholder="student@virtualgyan.edu.np" required />
-          <Field label="Temporary password (minimum 12 characters)" name="password" type="password" required />
+          <Field label="Temporary password (12–72 characters)" name="password" type="password" minLength={12} maxLength={72} required />
         </FormSection>
         <FormSection title="Academic & Enrolment Details">
           <Field label="Student registration ID" name="registration_no" placeholder="e.g., VGN-2083-0105" required />
-          <label className="form-field"><span>Academic year</span><select name="academicYear" required><option value="">Select academic year</option>{academicYears.map((year) => <option key={String(year.academic_year)}>{String(year.academic_year)}</option>)}</select></label>
-          <label className="form-field"><span>Assign class &amp; section</span><select name="className" required><option value="">Select class and section</option>{classes.map((classRecord) => {
+          <label className="form-field"><span>Academic year (A.D.)</span><select name="academicYear" value={selectedYear} onChange={(event) => { setSelectedYear(event.target.value); setSelectedClass('') }} required><option value="">Select academic year</option>{academicYears.map((year) => <option key={String(year.academic_year)} value={String(year.academic_year)}>{String(year.academic_year)}</option>)}</select></label>
+          <label className="form-field"><span>Assign class &amp; section</span><select name="className" value={selectedClass} onChange={(event) => setSelectedClass(event.target.value)} disabled={!selectedYear} required><option value="">{selectedYear ? 'Select class and section' : 'Select academic year first'}</option>{classes.filter((classRecord) => String(classRecord.academic_year) === selectedYear).map((classRecord) => {
             const value = `${String(classRecord.class_name)} - ${String(classRecord.section)}`
             return <option key={String(classRecord.class_id)}>{value}</option>
-          })}</select></label>
+          })}</select>{selectedYear && !classes.some((classRecord) => String(classRecord.academic_year) === selectedYear) && <small className="field-help">No classes are configured for this academic year. Add a class first.</small>}</label>
           <Field label="Roll number" name="roll" type="number" placeholder="e.g., 05" required />
         </FormSection>
         <FormSection title="Guardian & Contact Information">

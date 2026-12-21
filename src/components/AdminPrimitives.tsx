@@ -33,7 +33,7 @@ export function FormSection({ title, children }: { title: string; children: Reac
   return <section className="form-section"><h2>{title}</h2><div className="form-grid">{children}</div></section>
 }
 
-export function Field({ label, name, type = 'text', placeholder, defaultValue, required, wide }: {
+export function Field({ label, name, type = 'text', placeholder, defaultValue, required, wide, minLength, maxLength }: {
   label: string
   name: string
   type?: string
@@ -41,8 +41,10 @@ export function Field({ label, name, type = 'text', placeholder, defaultValue, r
   defaultValue?: string
   required?: boolean
   wide?: boolean
+  minLength?: number
+  maxLength?: number
 }) {
-  return <label className={`form-field ${wide ? 'wide-field' : ''}`}><span>{label}</span><input type={type} name={name} placeholder={placeholder} defaultValue={defaultValue} required={required} /></label>
+  return <label className={`form-field ${wide ? 'wide-field' : ''}`}><span>{label}</span><input type={type} name={name} placeholder={placeholder} defaultValue={defaultValue} required={required} minLength={minLength} maxLength={maxLength} /></label>
 }
 
 export function Detail({ label, value, accent }: { label: string; value: string; accent?: boolean }) {

@@ -1,12 +1,15 @@
 import { useState, type FormEvent } from 'react'
 import '../../App.css'
 import { Icon } from '../../components/AdminPrimitives'
-import { login } from '../../services/authApi'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/auth-context'
+import { getErrorMessage } from '../../services/api'
 
 function StudentLoginPage() {
+  const navigate = useNavigate()
+  const { signInStudent } = useAuth()
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [message, setMessage] = useState('')
-  const [messageType, setMessageType] = useState<'error' | 'success'>('error')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -20,12 +23,10 @@ function StudentLoginPage() {
     const remember = formData.get('remember') === 'on'
 
     try {
-      const user = await login(username, password, remember, 'student')
-      setMessage(`Signed in successfully as ${user.username} (${user.role}).`)
-      setMessageType('success')
+      await signInStudent(username, password, remember)
+      navigate('/student/dashboard', { replace: true })
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Unable to sign in.')
-      setMessageType('error')
+      setMessage(getErrorMessage(error, 'Unable to sign in.'))
     } finally {
       setIsSubmitting(false)
     }
@@ -50,13 +51,13 @@ function StudentLoginPage() {
 
           <form className="login-form" onSubmit={handleSubmit}>
             <label className="form-field">
-              <span>Username or email</span>
+              <span>Institutional email or full name</span>
               <span className="field-control">
                 <Icon name="person" />
                 <input
                   type="text"
                   name="username"
-                  placeholder="name@example.com"
+                  placeholder="student@school.edu.np"
                   autoComplete="username"
                   required
                 />
@@ -100,7 +101,7 @@ function StudentLoginPage() {
               {isSubmitting ? 'Signing in…' : 'Sign In'} <Icon name={isSubmitting ? 'progress_activity' : 'arrow_forward'} />
             </button>
             {message && (
-              <p className={`login-feedback login-feedback--${messageType}`} role={messageType === 'error' ? 'alert' : 'status'}>
+              <p className="login-feedback login-feedback--error" role="alert">
                 {message}
               </p>
             )}
@@ -108,7 +109,7 @@ function StudentLoginPage() {
 
           <div className="account-notice">
             <Icon name="info" />
-            <p>Accounts are issued by school administration. Public registration is disabled.</p>
+            <p>Use the email or full name and temporary password issued by school administration. Public registration is disabled.</p>
           </div>
         </section>
 

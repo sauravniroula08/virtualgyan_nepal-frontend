@@ -15,6 +15,7 @@ import SubjectsPage from './pages/admin/SubjectsPage'
 import TeachersPage from './pages/admin/TeachersPage'
 import StudentLoginPage from './pages/student/StudentLoginPage'
 import StudentDashboardPage from './pages/student/StudentDashboardPage'
+import StudentAssignmentsPage from './pages/student/StudentAssignmentsPage'
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
       <Route path="/login" element={<StudentLoginPage />} />
       <Route element={<ProtectedRoute requiredRole="student" loginPath="/login" />}>
         <Route path="/student/dashboard" element={<StudentDashboardPage />} />
+        <Route path="/student/assignments" element={<StudentAssignmentsPage />} />
       </Route>
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route element={<ProtectedRoute />}>

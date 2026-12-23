@@ -67,7 +67,7 @@ export default function StudentAssignmentsPage() {
     }
 
     const allowedExtensions = /\.(pdf|docx|zip)$/i
-    if (!allowedExtensions.Test(selectedFile.name)) {
+    if (!allowedExtensions.test(selectedFile.name)) {
       setFile(null)
       setFormMessage('Choose a PDF, DOCX, or ZIP file.')
       event.currentTarget.value = ''

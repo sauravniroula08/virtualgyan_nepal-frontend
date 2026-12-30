@@ -113,7 +113,7 @@ function StudentLoginPage() {
           </div>
         </section>
 
-        <footer className="login-footer">Itahari International College · Demo Academic Environment (2083 BS)</footer>
+        <footer className="login-footer">Virtual Gyan Nepal · Demo Academic Environment (2083 BS)</footer>
       </div>
     </main>
   )

@@ -37,7 +37,7 @@ function StudentLoginPage() {
       <div className="login-content">
         <header className="login-brand">
           <div className="login-logo-frame">
-            <img className="login-logo" src="/college-logo.jpg" alt="Itahari International College" />
+            <img className="login-logo" src="/virtualgyan-nepal-logo.png" alt="Virtual Gyan Nepal" />
           </div>
           <span className="portal-badge"><Icon name="school" />Student Portal</span>
           <p>Web-Based Student Management System</p>

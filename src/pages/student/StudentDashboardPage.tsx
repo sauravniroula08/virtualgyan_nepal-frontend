@@ -31,7 +31,7 @@ export default function StudentDashboardPage() {
       {mobileOpen && <button className="student-sidebar-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
       <aside className={`student-sidebar ${mobileOpen ? 'is-open' : ''}`}>
         <Link to="/student/dashboard" className="student-brand" onClick={() => setMobileOpen(false)}>
-          <img src="/college-logo.jpg" alt="Itahari International College" />
+          <img src="/virtualgyan-nepal-logo.png" alt="Virtual Gyan Nepal" />
           <span>Student</span>
         </Link>
         <nav className="student-nav" aria-label="Student navigation">

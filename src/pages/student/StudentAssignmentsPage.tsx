@@ -24,7 +24,7 @@ type Assignment = {
 const navItems = [
   { label: 'Dashboard', icon: 'dashboard', to: '/student/dashboard' },
   { label: 'Assignments', icon: 'assignment', to: '/student/assignments', count: '0' },
-  { label: 'Attendance', icon: 'event_available' },
+  { label: 'Attendance', icon: 'event_available', to: '/student/attendance' },
   { label: 'Admit Card', icon: 'badge' },
   { label: 'Results & Marksheet', icon: 'fact_check' },
   { label: 'Notices & Events', icon: 'campaign', count: '0' },

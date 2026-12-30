@@ -6,7 +6,7 @@ import { useAuth } from '../../context/auth-context'
 const navItems = [
   { label: 'Dashboard', icon: 'dashboard', to: '/student/dashboard' },
   { label: 'Assignments', icon: 'assignment', to: '/student/assignments', count: '0' },
-  { label: 'Attendance', icon: 'event_available', active: false },
+  { label: 'Attendance', icon: 'event_available', to: '/student/attendance' },
   { label: 'Admit Card', icon: 'badge', active: false },
   { label: 'Results & Marksheet', icon: 'fact_check', active: false },
   { label: 'Notices & Events', icon: 'campaign', active: false, count: '0' },

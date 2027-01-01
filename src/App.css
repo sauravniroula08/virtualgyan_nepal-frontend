@@ -2422,3 +2422,86 @@ td.medium {
   .resource-list { grid-template-columns: 1fr; padding: 12px 16px 16px; }
   .resource-row strong { max-width: 210px; }
 }
+
+  .student-admit-content { max-width: 1120px; }
+  .student-admit-heading,
+  .student-admit-card-header,
+  .student-admit-identity,
+  .student-admit-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .student-admit-heading h1 { margin: 0 0 4px; font-size: 24px; line-height: 32px; }
+  .student-admit-heading p,
+  .student-admit-actions p { margin: 0; color: var(--on-surface-variant); font-size: 14px; }
+  .student-admit-exam-select { display: flex; min-width: 280px; flex-direction: column; gap: 6px; color: var(--on-surface-variant); font-size: 12px; }
+  .student-admit-exam-select select {
+    min-height: 40px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--on-surface);
+    padding: 8px 36px 8px 12px;
+  }
+  .student-admit-card { overflow: hidden; border: 1px solid var(--outline); border-radius: 12px; background: var(--surface); box-shadow: 0 8px 24px rgba(16,24,40,.08); }
+  .student-admit-card-header { justify-content: flex-start; min-height: 112px; padding: 20px 24px; background: var(--primary); color: var(--on-primary); }
+  .student-admit-card-header > img { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 8px; background: white; object-fit: contain; padding: 4px; }
+  .student-admit-card-header > div { flex: 1; }
+  .student-admit-card-header p { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .student-admit-card-header h2 { margin: 0; font-size: 14px; font-weight: 500; }
+  .student-admit-status { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: #ecfdf3; color: #067647; padding: 7px 12px; font-size: 12px; font-weight: 700; }
+  .student-admit-status .material-symbols-outlined { font-size: 18px; }
+  .student-admit-card-body { display: flex; flex-direction: column; gap: 24px; padding: 24px; }
+  .student-admit-identity { justify-content: flex-start; align-items: flex-start; gap: 24px; }
+  .student-admit-photo { width: 112px; height: 136px; flex: 0 0 112px; display: grid; place-items: center; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface-container-low); color: var(--primary); font-size: 32px; font-weight: 700; }
+  .student-admit-details { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; margin: 0; }
+  .student-admit-details dt { margin-bottom: 4px; color: var(--on-surface-variant); font-size: 12px; }
+  .student-admit-details dd { margin: 0; color: var(--on-surface); font-size: 14px; font-weight: 600; }
+  .student-admit-schedule h3 { margin: 0 0 12px; font-size: 16px; }
+  .student-admit-table-scroll { overflow-x: auto; }
+  .student-admit-schedule table { width: 100%; border-collapse: collapse; text-align: left; }
+  .student-admit-schedule th,
+  .student-admit-schedule td { border-bottom: 1px solid var(--outline); padding: 12px 10px; font-size: 13px; white-space: nowrap; }
+  .student-admit-schedule th { background: var(--surface-container-low); color: var(--on-surface-variant); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+  .student-admit-note { display: flex; align-items: flex-start; gap: 8px; margin: 0; border: 1px solid #bfdbfe; border-radius: 8px; background: #eff6ff; color: #1e3a8a; padding: 12px 14px; font-size: 13px; line-height: 20px; }
+  .student-admit-note .material-symbols-outlined { flex: 0 0 auto; font-size: 18px; }
+  .student-admit-actions { justify-content: flex-end; }
+  .student-admit-actions .student-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; }
+  .student-admit-actions .student-button:disabled { cursor: not-allowed; opacity: .55; }
+  .student-admit-unavailable { display: grid; justify-items: center; gap: 8px; min-height: 260px; align-content: center; border: 1px dashed var(--outline-variant); border-radius: 12px; background: var(--surface); text-align: center; padding: 24px; }
+  .student-admit-unavailable > .material-symbols-outlined { color: var(--on-surface-variant); font-size: 32px; }
+  .student-admit-unavailable h2,
+  .student-admit-unavailable p { margin: 0; }
+  .student-admit-unavailable h2 { font-size: 18px; }
+  .student-admit-unavailable p { color: var(--on-surface-variant); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .student-admit-heading { align-items: stretch; flex-direction: column; }
+    .student-admit-exam-select { min-width: 0; }
+    .student-admit-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 520px) {
+    .student-admit-card-header { align-items: flex-start; flex-wrap: wrap; padding: 16px; }
+    .student-admit-card-header > img { width: 48px; height: 48px; flex-basis: 48px; }
+    .student-admit-card-header p { font-size: 16px; }
+    .student-admit-status { margin-left: 64px; }
+    .student-admit-card-body { gap: 18px; padding: 16px; }
+    .student-admit-identity { flex-direction: column; }
+    .student-admit-photo { width: 80px; height: 96px; flex-basis: 96px; }
+    .student-admit-details { width: 100%; gap: 14px 12px; }
+    .student-admit-actions { align-items: stretch; flex-direction: column; }
+    .student-admit-actions .student-button { width: 100%; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body * { visibility: hidden !important; }
+    .student-admit-print-area,
+    .student-admit-print-area * { visibility: visible !important; }
+    .student-admit-print-area { position: absolute; inset: 0; width: 100%; margin: 0; padding: 0; }
+    .student-admit-card { border: 1px solid #d0d5dd; border-radius: 0; box-shadow: none; }
+    .student-admit-card-header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }

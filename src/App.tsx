@@ -17,6 +17,7 @@ import StudentLoginPage from './pages/student/StudentLoginPage'
 import StudentDashboardPage from './pages/student/StudentDashboardPage'
 import StudentAssignmentsPage from './pages/student/StudentAssignmentsPage'
 import StudentAttendancePage from './pages/student/StudentAttendancePage'
+import StudentAdmitCard from './pages/student/StudentAdmitCard'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/student/dashboard" element={<StudentDashboardPage />} />
         <Route path="/student/assignments" element={<StudentAssignmentsPage />} />
         <Route path="/student/attendance" element={<StudentAttendancePage />} />
+        <Route path="/student/admit-card" element={<StudentAdmitCard />} />
       </Route>
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route element={<ProtectedRoute />}>

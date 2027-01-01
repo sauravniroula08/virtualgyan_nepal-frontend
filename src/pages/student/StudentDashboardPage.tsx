@@ -7,7 +7,7 @@ const navItems = [
   { label: 'Dashboard', icon: 'dashboard', to: '/student/dashboard' },
   { label: 'Assignments', icon: 'assignment', to: '/student/assignments', count: '0' },
   { label: 'Attendance', icon: 'event_available', to: '/student/attendance' },
-  { label: 'Admit Card', icon: 'badge', active: false },
+  { label: 'Admit Card', icon: 'badge', to: '/student/admit-card' },
   { label: 'Results & Marksheet', icon: 'fact_check', active: false },
   { label: 'Notices & Events', icon: 'campaign', active: false, count: '0' },
   { label: 'My Profile', icon: 'person', active: false },
@@ -91,7 +91,7 @@ export default function StudentDashboardPage() {
               </div>
             </div>
             <div className="student-welcome-actions">
-              <button type="button" className="student-button primary"><Icon name="badge" />View Admit Card</button>
+              <Link to="/student/admit-card" className="student-button primary"><Icon name="badge" />View Admit Card</Link>
               <button type="button" className="student-button"><Icon name="fact_check" />View Results</button>
             </div>
           </section>

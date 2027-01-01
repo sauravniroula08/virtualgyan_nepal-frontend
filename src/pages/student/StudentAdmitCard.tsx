@@ -32,7 +32,7 @@ const examSchedule = [
   { date: 'Dec 15, 2026', code: 'ENG-101', subject: 'Compulsory English', time: '10:00 AM – 1:00 PM' },
   { date: 'Dec 17, 2026', code: 'MAT-102', subject: 'Compulsory Mathematics', time: '10:00 AM – 1:00 PM' },
   { date: 'Dec 19, 2026', code: 'SCI-103', subject: 'Science & Technology', time: '10:00 AM – 1:00 PM' },
-  { date: 'Dec 21, 2026', code: 'NEP-104', subject: 'Compulsory Nepali', time: '10:00 AM – 1:00 PM' },
+  { date: 'Dec 21, 2026', code: 'NEP-104', subject: 'Compulsory Nepali', time: '10:00 AM – 1:50 PM' },
 ]
 
 export default function StudentAdmitCard() {
@@ -123,7 +123,7 @@ export default function StudentAdmitCard() {
             {selectedExam.available ? (
               <article className="student-admit-card">
                 <header className="student-admit-card-header">
-                  <img src="/college-logo.jpg" alt="Itahari International College" />
+                  <img src="/virtualgyan-nepal-logo.png" alt="Virtual Gyan Nepal" />
                   <div>
                     <p>Virtual Gyan Nepal</p>
                     <h2>{selectedExam.title} —  Admit Card</h2>
